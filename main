@@ -7,4 +7,6 @@ set -e
 
 FSL_IMAGE=docker://brainlife/fsl:6.0.7.22
 
-singularity exec -e "$FSL_IMAGE" bash -c 'export FSLOUTPUTTYPE=NIFTI_GZ; $FSLDIR/bin/python "$0"' "$(dirname "$0")/run.py"
+# Call FSL's Python directly: brainlife's singularity wrapper on some clusters re-splits its
+# arguments, which breaks 'bash -c "..."'. run.py sets FSLOUTPUTTYPE and MPLBACKEND itself.
+singularity exec -e "$FSL_IMAGE" /usr/local/fsl/bin/python "$(dirname "$0")/run.py"

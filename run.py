@@ -204,6 +204,8 @@ def write_report(qc_dir, out, rating, exclude, marginal, metrics):
 
 
 def main():
+    os.environ.setdefault("FSLOUTPUTTYPE", "NIFTI_GZ")
+    os.environ.setdefault("MPLBACKEND", "Agg")
     config = json.load(open("config.json"))
     t1, bold = config.get("t1"), config.get("bold")
     for key, path in (("t1", t1), ("bold", bold)):
