@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -l nodes=1:ppn=2,vmem=16gb,walltime=4:00:00
+#PBS -N app-qc-pyfmriqc
+
+# brainlife.io runs this in the task directory, next to config.json.
+set -e
+
+FSL_IMAGE=docker://brainlife/fsl:6.0.7.22
+
+singularity exec -e "$FSL_IMAGE" bash -c 'export FSLOUTPUTTYPE=NIFTI_GZ; $FSLDIR/bin/python "$0"' "$(dirname "$0")/run.py"
