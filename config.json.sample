@@ -1,0 +1,5 @@
+{
+ "t1": "t1w/t1.nii.gz",
+ "bold": "func/bold.nii.gz",
+ "snr_percent": 25
+}
