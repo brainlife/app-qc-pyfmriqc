@@ -230,10 +230,10 @@ def main():
 
     tags = ["qc-" + rating, "pyfmriqc"]
     meta = {"qc": verdict}
-    messages = [{"type": {"include": "success", "uncertain": "warning", "exclude": "error"}[rating],
+    messages = [{"type": {"include": "success", "uncertain": "info", "exclude": "warning"}[rating],
                  "msg": "pyfMRIqc quantitative rating: %s (qualitative checks still to do)" % rating.upper()}]
-    messages += [{"type": "error", "msg": "exclude: " + r} for r in exclude]
-    messages += [{"type": "warning", "msg": "marginal: " + r} for r in marginal]
+    messages += [{"type": "warning", "msg": "exclude: " + r} for r in exclude]
+    messages += [{"type": "info", "msg": "marginal: " + r} for r in marginal]
     json.dump({"brainlife": messages, "report": {"tags": tags, "meta": meta},
                "regressors": {"tags": tags, "meta": meta}}, open("product.json", "w"), indent=1)
     print("++ rating: %s" % rating)
