@@ -58,6 +58,22 @@ covers less than half the area of the largest slice's, and a low SNR there makes
 excluded. The paper's include/uncertain/exclude decision also needs its qualitative checks (aberrant pyfMRIqc
 output, T1w and EPI distortion, atypical brain structure), which the report lists for a person to do.
 
+## Example results
+
+Test runs on brainlife.io (quartz @ IU, December 2026) on three subjects of [ds000030](https://openneuro.org/datasets/ds000030) (UCLA Consortium for Neuropsychiatric Phenomics, the source of the Open QC task data), resting state (`rest`) and the paired-associates encoding task (`pamenc`).
+
+| Subject | Run | Rating | Why |
+|---|---|---|---|
+| 10506 | pamenc | uncertain | slice-wise SNR below 150 in the 4 lowest slices (24 to 89), which hold little brain, plus 2 slices at 117 and 149 |
+| 10506 | rest | uncertain | slice-wise SNR below 150 in the 4 lowest slices (40 to 119), plus 1 slice at 145 |
+| 10517 | pamenc | include | lowest slice SNR 242 |
+| 10517 | rest | include | lowest slice SNR 316 |
+| 10523 | pamenc | uncertain | slice-wise SNR below 150 in the 5 lowest slices (63 to 113), plus 2 slices at 130 and 146 |
+| 10523 | rest | uncertain | slice-wise SNR below 150 in the 2 lowest slices (98 and 120) |
+
+Every "uncertain" here comes from the bottom slices of the field of view, which cut through little brain.
+Judge those slices by eye in the report. Each data object carries a `qc-<rating>` tag, and the slice SNRs are in `meta.qc`.
+
 ## Running locally
 
 ```
